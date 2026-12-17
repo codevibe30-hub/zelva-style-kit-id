@@ -74,6 +74,8 @@ Prompt gaya untuk model gambar (tempel di setiap prompt gambar):
 
 Kalau agent memang bisa generate video AI dari image-to-video, maka lakukan. Jangan berhenti di gambar diam + gerak kamera kode saja padahal alatnya tersedia, dan jangan menawarkannya sebagai pilihan ragu-ragu.
 
+**Urutan wajib:** image-to-video dulu bila agent bisa. Opsi generate image buat multiscene (satu gambar per shot) + parallax kode **hanya** kalau agent-nya nggak bisa bikin image-to-video — itu jalur cadangan bila image-to-video tidak tersedia atau gagal, bukan pilihan yang setara dan bukan jalur utama.
+
 - Prompt video tiap klip **wajib nyambung ke jalan cerita**. Tiap prompt harus menyebut, untuk shot itu sendiri: (1) aksi tokoh yang persis sedang terjadi di beat cerita itu, (2) emosi tokoh, (3) gerakan kamera shot itu (push-in, pull-back, pan parallax, sudut rendah/tinggi), dan (4) beat cerita shot itu — kalimat narasi / momen alur yang sedang diceritakan, supaya klipnya melanjutkan alur, bukan gerakan generik yang lepas dari cerita.
 - Contoh pola prompt: "[Tokoh, baju dan warna persis lembar karakter] [aksi beat ini] dengan emosi [emosi], di [lokasi shot], kamera [gerakan kamera shot ini] pelan dan halus, gaya tinta datar yang sama, tanpa teks."
 - Tokoh, baju, dan warna wajib konsisten dari lembar karakter referensi di semua klip; gambar awal tiap klip adalah gambar shot itu sendiri, bukan gambar baru yang beda tokoh.
@@ -104,11 +106,10 @@ Audio:
 4. TIMING: dapatkan waktu tiap kata (Whisper atau deteksi jeda diam).
 5. SHOT LIST: satu baris per shot, tiap ±2–4 detik. Kolom: waktu, kalimat narasi, lokasi, tokoh + emosi, skala shot, gerakan kamera, cahaya, partikel, SFX.
 6. LEMBAR KARAKTER: buat tiap tokoh berulang SEKALI sebagai lembar referensi (depan, tiga perempat, samping, belakang). Sertakan lembar itu sebagai referensi di setiap gambar berikutnya.
-7. GAMBAR: satu gambar per shot. Untuk akting kecil, buat sepasang (a: sebelum, b: sesudah) lalu dissolve di antaranya. Minta area kosong di gambar kalau kode perlu menggambar di atasnya. Minta tampilan datar secara eksplisit: model gambar cenderung melenceng ke coklat dan arsiran lukis.
-8. LAPISAN: pisahkan tiap gambar jadi latar depan, tokoh, dan latar belakang untuk parallax.
-9. ANIMASI: gerakkan kamera lewat lapisan dengan kode. Tambah berkas cahaya, debu, kedip, guncangan, vignette. **Kalau agent memang bisa generate video AI image-to-video, maka lakukan — ini wajib dipakai bila tersedia, bukan opsional yang diragukan.** Klip image-to-video dipakai untuk menghidupkan shot, terutama wajah dan aksi di momen penting, dengan aturan prompt di bawah.
-10. RAKIT: caption digambar ke dalam frame, sinkron dengan suara. Gabungkan suara, musik, SFX.
-11. FINISHING (ffmpeg): H.264, yuv420p, loudnorm I=-14:TP=-2.
+7. GAMBAR: satu gambar per shot sebagai gambar awal tiap shot. Minta area kosong di gambar kalau kode perlu menggambar di atasnya. Minta tampilan datar secara eksplisit: model gambar cenderung melenceng ke coklat dan arsiran lukis.
+8. ANIMASI — URUTAN WAJIB: **image-to-video dulu bila agent bisa.** Kalau agent memang bisa generate video AI image-to-video, maka lakukan untuk menghidupkan shot, dengan aturan prompt di Bagian 3. Generate image multiscene + parallax kode (pisahkan gambar jadi latar depan, tokoh, latar belakang, gerakkan kamera lewat lapisan; untuk akting kecil buat sepasang gambar a/b lalu dissolve) **hanya jalur cadangan** bila agent nggak bisa bikin image-to-video, atau image-to-video tidak tersedia/gagal untuk shot itu. Tambah berkas cahaya, debu, kedip, guncangan, vignette di kedua jalur.
+9. RAKIT: caption digambar ke dalam frame, sinkron dengan suara. Gabungkan suara, musik, SFX.
+10. FINISHING (ffmpeg): H.264, yuv420p, loudnorm I=-14:TP=-2.
 
 ====================================================================
 ## BAGIAN 6 — CEK SEBELUM SELESAI
