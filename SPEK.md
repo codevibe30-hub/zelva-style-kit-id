@@ -30,10 +30,13 @@ Salinan lokalnya ada di `referensi/zelva.md` (MIT, kredit di README). Tiru gayan
 ## BAGIAN 2 — TAMPILAN
 ====================================================================
 
-Ilustrasi:
-- **FLAT.** Kartun 2D flat: warna datar solid, bentuk sederhana, outline tinta hitam tebal bersih, bayangan berupa bentuk tegas sederhana, latar flat bentuk sederhana. Tanpa gradien realistis, tanpa arsiran/cross-hatching berat, tanpa tekstur lukis, tanpa latar dilukis penuh. Bukan render 3D, bukan anime, bukan foto, bukan semi-realistis. (Penegasan pemilik kit 2026-12-17: "Zelva kaya flat" — ini menang atas referensi/skill yang menyuruh anti-flat.)
-- Tokoh: kepala besar, hidung besar, tangan ekspresif, pipi merah, keriput, janggut tipis, gigi tidak rata. Emosi ekstrem dan terbaca.
-- Kulit pink datar solid bernuansa hangat (kisaran #EB949E).
+Ilustrasi — gaya gambar yang disetujui pemilik kit 2026-12-17 ("Nah gini. Masukin ke repo kita tadi biar generate image nya gini"), contohnya `contoh-gaya.jpg` di repo ini. Setiap gambar wajib menghasilkan gaya itu:
+- **Karikatur tinta 2D**: cel-shading blok warna datar jenuh, outline tinta hitam tebal bersih, bayangan satu tingkat berbentuk tegas.
+- Tokoh: kepala dan tangan dibesarkan, hidung besar memanjang, pipi merah bulat, keriput garis tinta tipis, janggut, gigi tidak rata, alis tebal. Emosi ekstrem dan terbaca dari jauh.
+- Kulit pink salmon datar (kisaran #EB949E) dengan bayangan satu tingkat; tekstur tick/stippling hanya tipis di kulit, bulu, dinding, tanah.
+- Latar **dilukis** (bukan flat vector bersih): arsitektur/lokasi detail sederhana, palet kobalt-salmon, gradien cahaya tipis di langit/cahaya/bayangan, grain halus. Wajah hangat di depan latar dingin.
+- Close-up wajah memenuhi frame untuk emosi; seperempat bawah tenang untuk caption.
+- **Bukan**: 3D, semi-realistis, gradien lembut/realistis, flat vector bersih terlalu sederhana, arsiran/cross-hatching berat, palet muted coklat, anime, foto.
 - Baju dan warna tiap tokoh sama persis di semua shot.
 
 Palet:
@@ -48,8 +51,10 @@ Kedalaman (2.5D):
 - Tiap adegan 3 lapis: properti latar depan, tokoh, latar belakang lukis dengan kabut atau debu.
 - Lapisan bergeser dengan kecepatan berbeda saat kamera bergerak.
 
-Prompt gaya untuk model gambar (tempel di setiap prompt gambar):
-"Flat 2D cartoon illustration for an animated story, completely flat design: bold clean black ink outlines, solid flat colour fills, simple shapes, hard-edged simple shadow shapes, no gradients, no hatching, no painted texture, flat simple background shapes, flat pink skin, big expressive caricature features, palette of salmon pink, coral, cobalt blue, golden yellow, teal green and cream, vertical 9:16, keep the lower quarter calm and simple, no text, no letters, not 3D, not semi-realistic."
+Rumus prompt gaya untuk model gambar (WAJIB ditempel di setiap prompt gambar, dan sertakan `contoh-gaya.jpg` sebagai gambar referensi gaya bila model mendukung referensi):
+"2D ink caricature illustration for an animated story, Zelva style: bold clean black ink outlines, flat saturated cel colour blocks with one-step hard-edged shadows, flat salmon-pink skin, round red cheeks, thin ink wrinkle lines, big elongated nose, thick eyebrows, exaggerated head and hands, extreme readable emotion, painted cobalt-and-salmon background with simple detailed architecture, thin light gradient in sky and light only, subtle grain, palette of salmon pink, coral, cobalt blue, golden yellow, teal green and cream, warm face against cool background, vertical 9:16, close-up face filling the frame, keep the lower quarter calm and simple, no text, no letters, no caption, not 3D, not semi-realistic, no soft realistic gradients, not clean flat vector, no heavy hatching or cross-hatching."
+
+Satu gambar dinilai benar hanya bila berdampingan dengan `contoh-gaya.jpg` gayanya sama: karikatur tinta, kulit pink salmon datar, pipi merah, keriput garis tinta tipis, outline hitam tebal bersih, warna cel datar jenuh, latar kobalt-salmon dilukis, gradien cahaya tipis. Melenceng ke flat vector bersih, semi-realistis, atau arsiran berat = generate ulang.
 
 ====================================================================
 ## BAGIAN 3 — KAMERA DAN GERAK
@@ -78,7 +83,7 @@ Kalau agent memang bisa generate video AI dari image-to-video, maka lakukan. Jan
 **Urutan wajib:** image-to-video dulu bila agent bisa. Opsi generate image buat multiscene (satu gambar per shot) + parallax kode **hanya** kalau agent-nya nggak bisa bikin image-to-video — itu jalur cadangan bila image-to-video tidak tersedia atau gagal, bukan pilihan yang setara dan bukan jalur utama.
 
 - Prompt video tiap klip **wajib nyambung ke jalan cerita**. Tiap prompt harus menyebut, untuk shot itu sendiri: (1) aksi tokoh yang persis sedang terjadi di beat cerita itu, (2) emosi tokoh, (3) gerakan kamera shot itu mengikuti pola asli diam → satu gerakan cepat → diam (push-in, pull-back, pan/whip parallax, sudut rendah/tinggi), dan (4) beat cerita shot itu — kalimat narasi / momen alur yang sedang diceritakan, supaya klipnya melanjutkan alur, bukan gerakan generik yang lepas dari cerita.
-- Contoh pola prompt: "[Tokoh, baju dan warna persis lembar karakter] [aksi beat ini] dengan emosi [emosi], di [lokasi shot], kamera hold, lalu [gerakan kamera shot ini] cepat, lalu hold lagi, gaya flat 2D yang sama, tanpa teks."
+- Contoh pola prompt: "[Tokoh, baju dan warna persis lembar karakter] [aksi beat ini] dengan emosi [emosi], di [lokasi shot], kamera hold, lalu [gerakan kamera shot ini] cepat, lalu hold lagi, gaya karikatur tinta 2D yang sama seperti contoh-gaya.jpg, tanpa teks."
 - Tokoh, baju, dan warna wajib konsisten dari lembar karakter referensi di semua klip; gambar awal tiap klip adalah gambar shot itu sendiri, bukan gambar baru yang beda tokoh.
 - Klip tidak boleh mengubah alur: tidak ada aksi, tokoh, atau benda baru yang tidak ada di naskah/shot list. Kalau hasil klip melenceng dari beat cerita atau tokohnya berubah, generate ulang atau buang klip itu dan kembali ke animasi lapisan kode untuk shot tersebut — laporkan terus terang di laporan akhir.
 - Caption tetap digambar dengan kode ke dalam frame, sinkron suara. Jangan minta model video menggambar caption atau teks apa pun.
@@ -107,7 +112,7 @@ Audio:
 4. TIMING: dapatkan waktu tiap kata (Whisper atau deteksi jeda diam).
 5. SHOT LIST: satu baris per shot, komposisi baru tiap ±1,8–3 detik. Kolom: waktu, kalimat narasi, lokasi, tokoh + emosi, skala shot, gerakan kamera, cahaya, partikel, SFX.
 6. LEMBAR KARAKTER: buat tiap tokoh berulang SEKALI sebagai lembar referensi (depan, tiga perempat, samping, belakang). Sertakan lembar itu sebagai referensi di setiap gambar berikutnya.
-7. GAMBAR: satu gambar per shot sebagai gambar awal tiap shot. Minta area kosong di gambar kalau kode perlu menggambar di atasnya. Minta flat secara eksplisit (warna datar solid, bentuk sederhana, tanpa gradien/arsiran/tekstur lukis): model gambar cenderung melenceng ke semi-realistis, coklat, atau lukis.
+7. GAMBAR: satu gambar per shot sebagai gambar awal tiap shot. Minta area kosong di gambar kalau kode perlu menggambar di atasnya. Minta gaya contoh-gaya.jpg secara eksplisit dengan rumus prompt Bagian 2 dan sertakan contoh-gaya.jpg sebagai referensi gaya: model gambar cenderung melenceng ke flat vector bersih, semi-realistis, coklat, atau arsiran berat.
 8. ANIMASI — URUTAN WAJIB: **image-to-video dulu bila agent bisa.** Kalau agent memang bisa generate video AI image-to-video, maka lakukan untuk menghidupkan shot, dengan aturan prompt di Bagian 3. Generate image multiscene + parallax kode (pisahkan gambar jadi latar depan, tokoh, latar belakang, gerakkan kamera lewat lapisan; untuk akting kecil buat sepasang gambar a/b lalu dissolve) **hanya jalur cadangan** bila agent nggak bisa bikin image-to-video, atau image-to-video tidak tersedia/gagal untuk shot itu. Tambah berkas cahaya, debu, kedip, guncangan, vignette di kedua jalur.
 9. RAKIT: caption digambar ke dalam frame, sinkron dengan suara. Gabungkan suara, musik, SFX.
 10. FINISHING (ffmpeg): H.264, yuv420p, loudnorm I=-16:TP=-2.
@@ -119,7 +124,7 @@ Audio:
 - Hook aksi ekstrem di kalimat pertama tanpa pembuka tanggal; kalimat terakhir adalah twist inversi/moral satu kalimat.
 - Semua fakta punya sumber.
 - Tokoh konsisten di semua shot (wajah, baju, warna).
-- Gambar benar-benar flat: warna datar solid, bentuk sederhana, tanpa gradien realistis/arsiran berat/tekstur lukis; tidak melenceng ke coklat, semi-realistis, atau 3D.
+- Gambar sama gaya dengan contoh-gaya.jpg: karikatur tinta 2D, kulit pink salmon datar, pipi merah, keriput garis tinta tipis, outline hitam tebal bersih, warna cel datar jenuh, latar kobalt-salmon dilukis, gradien cahaya tipis; tidak melenceng ke flat vector bersih, semi-realistis, gradien lembut, arsiran berat, coklat, atau 3D.
 - Tidak ada teks atau huruf nyasar di dalam gambar.
 - Kamera berpola diam → satu gerakan cepat → diam (bukan drift pelan terus); komposisi baru tiap ±1,8–3 detik, whip dipakai sebagai transisi.
 - Satu frame dari tengah SETIAP shot sudah diambil dan dilihat.
@@ -129,7 +134,7 @@ Audio:
 
 ## TAMBAHAN DARI SKILL ZELVA-STUDIO-SHORT-MAKER (unggahan pemilik, 2026-12-17)
 
-Diambil idenya saja (skill tanpa lisensi tercantum, tidak disalin verbatim ke repo ini); yang bertentangan dengan spek ini kalah, terutama aturan anti-flat, VO Cartesia wajib, bahasa Hindi/English, dan render Pillow lokal.
+Diambil idenya saja (skill tanpa lisensi tercantum, tidak disalin verbatim ke repo ini); yang bertentangan dengan spek ini kalah, terutama aturan anti-flat dan palet muted-nya, VO Cartesia wajib, bahasa Hindi/English, dan render Pillow lokal.
 
 - Bila topik belum ditentukan: tawarkan 10 topik kisah nyata bernomor, satu baris tiap topik dengan curiosity gap, lalu minta pilihan nomor + durasi + bahasa (default Indonesia).
 - Naskah diserahkan juga sebagai blok bersih siap TTS: hanya kata yang diucapkan, tanpa heading/tag scene/timestamp/emoji/markdown.

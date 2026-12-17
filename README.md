@@ -7,12 +7,13 @@ Gaya ini butuh model gambar AI untuk ilustrasinya. Kode hanya untuk menggerakkan
 ## Isi repo
 
 - `SPEK.md` — spek lengkap Bagian 1–6: cerita/naskah, tampilan, kamera/gerak, caption/audio, pipeline, cek sebelum selesai.
-- `ADAPTASI.md` — adaptasi pipeline kita: model gambar AI, render GitHub Actions, VO, caption kuning terang, gaya flat, image-to-video dulu.
+- `ADAPTASI.md` — adaptasi pipeline kita: model gambar AI, render GitHub Actions, VO, caption kuning terang, gaya gambar disetujui pemilik, image-to-video dulu.
+- `contoh-gaya.jpg` — gambar contoh gaya yang disetujui pemilik 2026-12-17; setiap generate image wajib menghasilkan gaya ini (rumus prompt di `SPEK.md` Bagian 2).
 - `referensi/zelva.md` — referensi gaya dari [Itsme23476/viral-3d-styles-kit](https://github.com/Itsme23476/viral-3d-styles-kit) (MIT), disalin apa adanya dengan kredit.
 - `referensi/LICENSE-upstream` — lisensi MIT repo sumber.
 - `LICENSE` — lisensi MIT repo ini.
 
-Gaya **flat** 2D: warna datar solid, bentuk sederhana, tanpa gradien/arsiran berat/tekstur lukis. Tiru gayanya saja. Cerita, tokoh, dan gambar harus buatan sendiri.
+Gaya karikatur tinta 2D seperti `contoh-gaya.jpg`: kulit pink salmon datar, pipi merah, keriput garis tinta tipis, outline hitam tebal bersih, warna cel datar jenuh, latar kobalt-salmon dilukis, gradien cahaya tipis. Bukan 3D/semi-realistis/flat vector bersih/arsiran berat. Tiru gayanya saja. Cerita, tokoh, dan gambar harus buatan sendiri.
 
 ## Kredit
 
