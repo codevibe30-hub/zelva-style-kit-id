@@ -31,9 +31,9 @@ Salinan lokalnya ada di `referensi/zelva.md` (MIT, kredit di README). Tiru gayan
 ====================================================================
 
 Ilustrasi:
-- Kartun 2D komik Eropa gambar tangan. Tokoh flat cel dengan outline tinta hitam tebal yang sedikit tidak rata, plus tekstur tinta ciri khas: garis tick pendek, arsiran, dan stippling untuk keriput, janggut, dan bayangan. Latar belakang dilukis penuh seperti komik, kaya dan gelap, bukan flat polos. Bukan render 3D, bukan anime, bukan foto, bukan pastel.
+- **FLAT.** Kartun 2D flat: warna datar solid, bentuk sederhana, outline tinta hitam tebal bersih, bayangan berupa bentuk tegas sederhana, latar flat bentuk sederhana. Tanpa gradien realistis, tanpa arsiran/cross-hatching berat, tanpa tekstur lukis, tanpa latar dilukis penuh. Bukan render 3D, bukan anime, bukan foto, bukan semi-realistis. (Penegasan pemilik kit 2026-12-17: "Zelva kaya flat" — ini menang atas referensi/skill yang menyuruh anti-flat.)
 - Tokoh: kepala besar, hidung besar, tangan ekspresif, pipi merah, keriput, janggut tipis, gigi tidak rata. Emosi ekstrem dan terbaca.
-- Kulit rose pink rata bernuansa hangat (kisaran #EB949E). Warna kaya dan gelap, tidak pastel.
+- Kulit pink datar solid bernuansa hangat (kisaran #EB949E).
 - Baju dan warna tiap tokoh sama persis di semua shot.
 
 Palet:
@@ -49,7 +49,7 @@ Kedalaman (2.5D):
 - Lapisan bergeser dengan kecepatan berbeda saat kamera bergerak.
 
 Prompt gaya untuk model gambar (tempel di setiap prompt gambar):
-"Hand-drawn European comic 2D cartoon illustration for an animated story: bold slightly uneven black ink outlines, flat cel characters with short ink tick hatching and stippling for wrinkles, stubble and shadows, fully painted rich dark comic background, rose pink skin, big expressive caricature features, saturated palette of salmon pink, coral, deep cobalt navy, golden yellow, teal green and cream, strong cinematic light shapes, vertical 9:16, keep the lower quarter calm and simple, no text, no letters."
+"Flat 2D cartoon illustration for an animated story, completely flat design: bold clean black ink outlines, solid flat colour fills, simple shapes, hard-edged simple shadow shapes, no gradients, no hatching, no painted texture, flat simple background shapes, flat pink skin, big expressive caricature features, palette of salmon pink, coral, cobalt blue, golden yellow, teal green and cream, vertical 9:16, keep the lower quarter calm and simple, no text, no letters, not 3D, not semi-realistic."
 
 ====================================================================
 ## BAGIAN 3 — KAMERA DAN GERAK
@@ -78,7 +78,7 @@ Kalau agent memang bisa generate video AI dari image-to-video, maka lakukan. Jan
 **Urutan wajib:** image-to-video dulu bila agent bisa. Opsi generate image buat multiscene (satu gambar per shot) + parallax kode **hanya** kalau agent-nya nggak bisa bikin image-to-video — itu jalur cadangan bila image-to-video tidak tersedia atau gagal, bukan pilihan yang setara dan bukan jalur utama.
 
 - Prompt video tiap klip **wajib nyambung ke jalan cerita**. Tiap prompt harus menyebut, untuk shot itu sendiri: (1) aksi tokoh yang persis sedang terjadi di beat cerita itu, (2) emosi tokoh, (3) gerakan kamera shot itu mengikuti pola asli diam → satu gerakan cepat → diam (push-in, pull-back, pan/whip parallax, sudut rendah/tinggi), dan (4) beat cerita shot itu — kalimat narasi / momen alur yang sedang diceritakan, supaya klipnya melanjutkan alur, bukan gerakan generik yang lepas dari cerita.
-- Contoh pola prompt: "[Tokoh, baju dan warna persis lembar karakter] [aksi beat ini] dengan emosi [emosi], di [lokasi shot], kamera hold, lalu [gerakan kamera shot ini] cepat, lalu hold lagi, gaya komik tinta berarsiran tick yang sama, tanpa teks."
+- Contoh pola prompt: "[Tokoh, baju dan warna persis lembar karakter] [aksi beat ini] dengan emosi [emosi], di [lokasi shot], kamera hold, lalu [gerakan kamera shot ini] cepat, lalu hold lagi, gaya flat 2D yang sama, tanpa teks."
 - Tokoh, baju, dan warna wajib konsisten dari lembar karakter referensi di semua klip; gambar awal tiap klip adalah gambar shot itu sendiri, bukan gambar baru yang beda tokoh.
 - Klip tidak boleh mengubah alur: tidak ada aksi, tokoh, atau benda baru yang tidak ada di naskah/shot list. Kalau hasil klip melenceng dari beat cerita atau tokohnya berubah, generate ulang atau buang klip itu dan kembali ke animasi lapisan kode untuk shot tersebut — laporkan terus terang di laporan akhir.
 - Caption tetap digambar dengan kode ke dalam frame, sinkron suara. Jangan minta model video menggambar caption atau teks apa pun.
@@ -107,7 +107,7 @@ Audio:
 4. TIMING: dapatkan waktu tiap kata (Whisper atau deteksi jeda diam).
 5. SHOT LIST: satu baris per shot, komposisi baru tiap ±1,8–3 detik. Kolom: waktu, kalimat narasi, lokasi, tokoh + emosi, skala shot, gerakan kamera, cahaya, partikel, SFX.
 6. LEMBAR KARAKTER: buat tiap tokoh berulang SEKALI sebagai lembar referensi (depan, tiga perempat, samping, belakang). Sertakan lembar itu sebagai referensi di setiap gambar berikutnya.
-7. GAMBAR: satu gambar per shot sebagai gambar awal tiap shot. Minta area kosong di gambar kalau kode perlu menggambar di atasnya. Minta arsiran tick/stippling tinta dan latar dilukis penuh gelap kaya secara eksplisit: model gambar cenderung melenceng ke coklat, pastel, atau flat polos.
+7. GAMBAR: satu gambar per shot sebagai gambar awal tiap shot. Minta area kosong di gambar kalau kode perlu menggambar di atasnya. Minta flat secara eksplisit (warna datar solid, bentuk sederhana, tanpa gradien/arsiran/tekstur lukis): model gambar cenderung melenceng ke semi-realistis, coklat, atau lukis.
 8. ANIMASI — URUTAN WAJIB: **image-to-video dulu bila agent bisa.** Kalau agent memang bisa generate video AI image-to-video, maka lakukan untuk menghidupkan shot, dengan aturan prompt di Bagian 3. Generate image multiscene + parallax kode (pisahkan gambar jadi latar depan, tokoh, latar belakang, gerakkan kamera lewat lapisan; untuk akting kecil buat sepasang gambar a/b lalu dissolve) **hanya jalur cadangan** bila agent nggak bisa bikin image-to-video, atau image-to-video tidak tersedia/gagal untuk shot itu. Tambah berkas cahaya, debu, kedip, guncangan, vignette di kedua jalur.
 9. RAKIT: caption digambar ke dalam frame, sinkron dengan suara. Gabungkan suara, musik, SFX.
 10. FINISHING (ffmpeg): H.264, yuv420p, loudnorm I=-16:TP=-2.
@@ -119,13 +119,25 @@ Audio:
 - Hook aksi ekstrem di kalimat pertama tanpa pembuka tanggal; kalimat terakhir adalah twist inversi/moral satu kalimat.
 - Semua fakta punya sumber.
 - Tokoh konsisten di semua shot (wajah, baju, warna).
-- Tidak ada gambar yang melenceng ke coklat, pastel, flat polos, atau 3D; arsiran tick/stippling dan latar dilukis penuh gelap kaya hadir.
+- Gambar benar-benar flat: warna datar solid, bentuk sederhana, tanpa gradien realistis/arsiran berat/tekstur lukis; tidak melenceng ke coklat, semi-realistis, atau 3D.
 - Tidak ada teks atau huruf nyasar di dalam gambar.
 - Kamera berpola diam → satu gerakan cepat → diam (bukan drift pelan terus); komposisi baru tiap ±1,8–3 detik, whip dipakai sebagai transisi.
 - Satu frame dari tengah SETIAP shot sudah diambil dan dilihat.
 - Caption terbaca dan sinkron.
 - Bila image-to-video tersedia, sudah dipakai; tiap klip nyambung beat ceritanya (aksi, emosi, gerakan kamera sesuai shot list) dan tokoh/baju/warna konsisten.
 - Durasi akhir ≈ durasi suara + 0,3–0,5 detik.
+
+## TAMBAHAN DARI SKILL ZELVA-STUDIO-SHORT-MAKER (unggahan pemilik, 2026-12-17)
+
+Diambil idenya saja (skill tanpa lisensi tercantum, tidak disalin verbatim ke repo ini); yang bertentangan dengan spek ini kalah, terutama aturan anti-flat, VO Cartesia wajib, bahasa Hindi/English, dan render Pillow lokal.
+
+- Bila topik belum ditentukan: tawarkan 10 topik kisah nyata bernomor, satu baris tiap topik dengan curiosity gap, lalu minta pilihan nomor + durasi + bahasa (default Indonesia).
+- Naskah diserahkan juga sebagai blok bersih siap TTS: hanya kata yang diucapkan, tanpa heading/tag scene/timestamp/emoji/markdown.
+- Hook mid-action 0–2 detik; beat visual baru/eskalasi tiap 3–5 detik; twist akhir loopable (memancing tonton ulang/komentar) tanpa CTA.
+- Judul pembuka: 2–3 kata huruf besar di atas frame selama 2,5 detik pertama, krem/emas dengan bayangan gelap tipis, gaya poster.
+- Safe zone caption: bawah 18% frame dan kanan 12% frame dikosongkan dari caption/teks penting (UI Shorts).
+- Cek 2–3 keyframe sampel (dimensi, kontras, teks tidak terpotong, tidak ada frame kosong) sebelum render penuh.
+- Paket SEO di laporan akhir: 3 judul Shorts <60 karakter tanpa hashtag, deskripsi 2 baris + 5 hashtag fokus, tags koma <450 karakter, 1 pinned comment pertanyaan debat/penasaran.
 
 ## LAPORAN AKHIR
 
